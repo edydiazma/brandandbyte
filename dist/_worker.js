@@ -31,8 +31,8 @@ export default {
       if (!mail.ok) { console.error("Resend error", mail.status, await mail.text()); return json({ error:"Email delivery failed" }, 502, headers); }
       return json({ ok:true }, 200, headers);
     }
-    if (url.pathname === "/privacidad/") {
-      return Response.redirect(new URL("/privacidad", url.origin).toString(), 301);
+    if (url.pathname === "/privacidad/" || url.pathname === "/terminos/") {
+      return Response.redirect(new URL(url.pathname.slice(0, -1), url.origin).toString(), 301);
     }
     return env.ASSETS.fetch(request);
   }
